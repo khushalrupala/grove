@@ -14,13 +14,15 @@ Grove is an open marketplace for **small apps you can take with you**. Find a to
 Use Node.js 22+ from any folder. [Browse Grove](https://grove-ecru.vercel.app) or download the latest stable invoice into a new `./invoice` directory.
 
 ```sh
-npx https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz get invoice
+npx @aixis/grove get invoice
 ```
+
+The [pinned GitHub release](https://github.com/khushalrupala/grove/releases/tag/cli-v1.0.0) includes the equivalent archive command.
 
 For repeated use, install the CLI once. Pick a new directory for each editable copy.
 
 ```sh
-npm install -g https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz
+npm install -g @aixis/grove
 grove list
 grove inspect invoice@1.0.0
 grove get invoice@1.0.0 ./tools/invoice

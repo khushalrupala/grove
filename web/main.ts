@@ -143,8 +143,8 @@ dialog.onclick = async (e) => {
   }
 }
 const client = location.origin === "https://grove-ecru.vercel.app"
-  ? "npx https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz "
-  : "GROVE_ORIGIN=" + location.origin + " npx https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz "
+  ? "npx @aixis/grove "
+  : "GROVE_ORIGIN=" + location.origin + " npx @aixis/grove "
 
 function guide() {
   show(
@@ -152,7 +152,7 @@ function guide() {
     "<p>With Node.js 22+, download an editable tool from any folder.</p>" +
       cmd(client + "get invoice") +
       "<p>Install once for repeated use on the public marketplace.</p>" +
-      cmd("npm install -g https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz") +
+      cmd("npm install -g @aixis/grove") +
       cmd("grove list") +
       cmd("grove inspect invoice@1.0.0") +
       cmd("grove get invoice@1.0.0 ./tools/invoice") +
