@@ -1,0 +1,19 @@
+{
+  "format": "grove/v1",
+  "license": "MIT",
+  "ref": "palette@1.0.0",
+  "summary": "Generate a scale of CSS color tints from one hex value.",
+  "runtime": "Node.js 22+",
+  "dependencies": [],
+  "defaults": {
+    "steps": 5
+  },
+  "entrypoint": "palette.mjs",
+  "example": "example.json",
+  "test": "test.mjs",
+  "files": [
+    "palette.mjs",
+    "example.json",
+    "test.mjs"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sender": "Alder Print Studio",
+  "number": "AP-104",
+  "client": "Juniper Bookshop",
+  "due": "2027-01-15",
+  "items": [
+    {"label": "Poster design", "quantity": 1, "unit_cents": 18000},
+    {"label": "Art print", "quantity": 6, "unit_cents": 1250}
+  ],
+  "deposit_cents": 5000
+}

@@ -1,0 +1,11 @@
+$sender  /  INVOICE $number
+Bill to  $client
+Due      $due
+
+$items
+
+Subtotal     $subtotal
+Deposit      $deposit
+Balance due  $balance
+
+$note

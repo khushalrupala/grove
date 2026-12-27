@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.grove/
+.env*
+!.env.example
+.vercel/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/

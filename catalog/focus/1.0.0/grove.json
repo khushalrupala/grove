@@ -1,0 +1,20 @@
+{
+  "format": "grove/v1",
+  "license": "MIT",
+  "ref": "focus@1.0.0",
+  "summary": "Turn a task list into a daily schedule with timed breaks.",
+  "runtime": "Python 3.10+",
+  "dependencies": [],
+  "defaults": {
+    "start": "09:00",
+    "break_minutes": 5
+  },
+  "entrypoint": "focus.py",
+  "example": "example.json",
+  "test": "test.py",
+  "files": [
+    "focus.py",
+    "example.json",
+    "test.py"
+  ]
+}

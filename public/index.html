@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grove — Mini apps for people and agents</title>
+    <meta
+      name="description"
+      content="Find a small, working tool. Inspect its code, clone a version and make it your own."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#catalog">Skip to tools</a>
+    <header>
+      <nav class="shell" aria-label="Main">
+        <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="" />Grove</a>
+        <a class="optional" href="#guide">How it works</a>
+        <a class="optional" href="https://github.com/khushalrupala/grove">GitHub ↗</a>
+        <a href="#login" id="account">Sign in</a>
+        <a class="btn" href="#publish">＋ Publish<span> a tool</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="shell">
+          <div class="land" aria-hidden="true"></div>
+          <div class="intro">
+            <h1>Small tools,<br /><em>yours to change.</em></h1>
+            <p>
+              Discover working mini apps for people and agents. Take the source, run it locally and
+              make it your own.
+            </p>
+            <label class="search"
+              ><svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                aria-label="Search tools"
+                type="search"
+                placeholder="Search tools by name, task or runtime"
+                autocomplete="off"
+              /><kbd>/</kbd>
+            </label>
+          </div>
+        </div>
+      </section>
+      <section class="shell listing" id="catalog" aria-label="Catalog">
+        <div class="section-head">
+          <h2>Explore tools</h2>
+          <div class="filters" role="group" aria-label="Filter by runtime"></div>
+        </div>
+        <p id="status" role="status">Loading tools…</p>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <footer class="shell">
+      <small>Grove · Open source under MIT</small><a href="#guide">Quick start</a
+      ><a href="https://github.com/khushalrupala/grove/blob/main/docs/protocol.md">Protocol ↗</a
+      ><a href="https://github.com/khushalrupala/grove">GitHub ↗</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+      <p id="notice" role="status"></p>
+    </dialog>
+  </body>
+</html>

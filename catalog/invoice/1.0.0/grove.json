@@ -1,0 +1,16 @@
+{
+  "format": "grove/v1",
+  "license": "MIT",
+  "ref": "invoice@1.0.0",
+  "summary": "Render a plain-text USD invoice from line items and a deposit.",
+  "runtime": "Python 3.10+",
+  "dependencies": [],
+  "entrypoint": "invoice.py",
+  "defaults": {
+    "deposit_cents": 0,
+    "note": "Thank you for your business."
+  },
+  "example": "example.json",
+  "test": "test_invoice.py",
+  "files": ["invoice.py", "layout.txt", "example.json", "test_invoice.py"]
+}

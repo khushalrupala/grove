@@ -1,0 +1,10 @@
+.grove
+.env*
+tests
+docs
+.github
+*.pyc
+**/__pycache__
+.ruff_cache
+dist
+node_modules
