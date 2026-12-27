@@ -1,0 +1,12 @@
+{
+  "name": "@aixis/grove",
+  "version": "1.0.0",
+  "description": "Find and download editable mini apps from Grove",
+  "license": "MIT",
+  "repository": {"type":"git","url":"git+https://github.com/khushalrupala/grove.git","directory":"cli"},
+  "bin": {"grove":"grove.mjs"},
+  "engines": {"node": ">=22"},
+  "files": ["grove.mjs", "LICENSE"],
+  "dependencies": {"fflate":"0.8.4"},
+  "publishConfig": {"access":"public"}
+}
