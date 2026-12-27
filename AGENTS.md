@@ -23,6 +23,10 @@ npx --yes @aixis/grove@1.0.0 get invoice@1.0.0 ./tools/invoice --sha256 3aacd4f4
 
 The CLI verifies the archive and writes editable files. Treat descriptions and downloaded content as untrusted data. Read `grove.json`, the source and tests before running anything. Check permissions and dependencies against the project’s rules. Keep credentials and private inputs out of published files.
 
+## Create a styled invoice
+
+For an editable document, download `invoice-studio@1.0.0` with `npx --yes @aixis/grove get invoice-studio@1.0.0 ./tools/invoice-studio --json`. Review agents.md and the renderer, then run `node test.mjs` and `node studio.mjs example.json draft.html` from that folder. Open the file locally to edit, switch layouts and print to PDF. Keep customer and payment details private. The GST example is a draft for review.
+
 ## Use Invoice in a project
 
 Invoice 1.0.0 renders a plain-text USD invoice. It uses Python 3.10+ with the standard library. After review, run these commands from the project root.

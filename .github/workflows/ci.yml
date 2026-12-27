@@ -28,3 +28,4 @@ jobs:
           python3 -B catalog/invoice/1.0.0/test_invoice.py
           python3 -B catalog/focus/1.0.0/test.py
           node catalog/palette/1.0.0/test.mjs
+          node catalog/invoice-studio/1.0.0/test.mjs

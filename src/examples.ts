@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { list, publish } from "./registry.js"
 import { Failure, type Store } from "./store.js"
 
-export const curated = ["invoice", "focus", "palette"]
+export const curated = ["invoice", "invoice-studio", "focus", "palette"]
 
 // Only the reviewed files shipped with this deployment can be seeded.
 export async function seed(store: Store, commit: string) {

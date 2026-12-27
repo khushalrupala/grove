@@ -1,0 +1,23 @@
+{
+  "kind": "service",
+  "template": "atelier",
+  "currency": "USD",
+  "number": "NV-0264",
+  "issue": "2026-12-01",
+  "due": "2026-12-15",
+  "seller": "North Vale",
+  "address": "18 Linden Lane, Suite 4\nPortland, OR 97205\nstudio@northvale.example",
+  "client": "Fieldwork Press",
+  "billing": "Attn. Robin Lee\n75 Bramble Street\nSeattle, WA 98101",
+  "reference": "Winter collection",
+  "items": [
+    {"label":"Art direction","qty":2,"unit":"days","rate":85000},
+    {"label":"Editorial design","qty":16,"unit":"hrs","rate":12500},
+    {"label":"Print production","qty":1,"unit":"set","rate":48000}
+  ],
+  "tax": "none",
+  "discount": 18000,
+  "paid": 100000,
+  "payment": "Wire transfer · Demo Bank\nAccount ending 0428\nUse NV-0264 as the reference.",
+  "notes": "Thank you for trusting us with your winter collection. Please reach out with any questions."
+}

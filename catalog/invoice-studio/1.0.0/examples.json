@@ -1,0 +1,23 @@
+{
+  "goods": {
+    "kind":"goods","template":"signal","number":"OR-3108","currency":"GBP",
+    "issue":"2026-11-18","due":"2026-12-18","seller":"Orbit Supply","address":"12 Mulberry Yard\nLondon, UK",
+    "client":"Arco Books","billing":"87 Weston Street\nBristol, UK","reference":"PO-612",
+    "items":[{"label":"Oak display stand","qty":4,"rate":12500,"bps":2000},{"label":"Brass shelf labels","qty":40,"rate":450,"bps":2000},{"label":"Counter trays","qty":8,"rate":1800,"bps":2000}],
+    "tax":"single","payment":"Bank transfer · Quote OR-3108","notes":"Prices exclude tax. Please check quantities on arrival."
+  },
+  "retainer": {
+    "kind":"retainer","template":"carbon","number":"RT-0097","currency":"EUR","issue":"2026-11-01","due":"2026-11-15",
+    "seller":"Forma Office","address":"23 Rue des Fleurs\nParis, France","client":"Linea Works","billing":"43 Via Roma\nMilan, Italy","reference":"November 2026",
+    "items":[{"label":"Monthly design retainer","qty":1,"unit":"month","rate":550000},{"label":"Site development","qty":1,"unit":"project","rate":300000}],
+    "discount":100000,"tax":"none","payment":"SEPA transfer\nReference RT-0097","notes":"Includes the November design allocation and the second website milestone."
+  },
+  "gst": {
+    "kind":"gst","template":"ledger","currency":"INR","number":"GT-1042","issue":"2026-12-23","due":"2027-01-06",
+    "seller":"Mira Trading Co.","address":"12 Market Road, Rajkot, Gujarat 360001\naccounts@mira.example","sellerId":"24 · SAMPLE SELLER",
+    "client":"Kiran Foods","billing":"18 Mill Lane, Surat, Gujarat 395003","buyerId":"24 · SAMPLE BUYER","supply":"24 · Gujarat","transport":"Road · Sample vehicle",
+    "items":[{"label":"Groundnut splits","code":"1202","qty":"3705.000","unit":"kg","rate":7800,"bps":500}],
+    "tax":"split","payment":"Demo Bank · Rajkot branch\nAccount ending 0816 · IFSC sample",
+    "notes":"Please reference GT-1042 on your transfer.","terms":"Please inspect goods on receipt. Payment due within 14 days.","reference":"PO-731"
+  }
+}

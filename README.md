@@ -46,6 +46,7 @@ The balance is **$205.00**. Edit `layout.txt` and run the example again to chang
 
 | Included mini app | Input | Output |
 | --- | --- | --- |
+| [Invoice Studio](catalog/invoice-studio/1.0.0/agents.md) | Services, goods, retainers and GST drafts | Five editable designs and A4 PDF printing |
 | [Invoice](catalog/invoice/1.0.0) | Line items and a deposit in cents | Plain-text invoice |
 | [Focus](catalog/focus/1.0.0) | Tasks and durations | Daily schedule with breaks |
 | [Palette](catalog/palette/1.0.0) | Hex color and step count | CSS custom properties |

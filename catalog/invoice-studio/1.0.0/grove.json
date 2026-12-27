@@ -1,0 +1,8 @@
+{
+  "format":"grove/v1","license":"MIT","ref":"invoice-studio@1.0.0",
+  "summary":"Create editable service, goods, retainer and GST invoice drafts with five print layouts, JSON input and PDF printing.",
+  "runtime":"Node.js 22+","dependencies":[],
+  "defaults":{"template":"atelier","currency":"USD","tax":"none"},
+  "entrypoint":"studio.mjs","example":"example.json","test":"test.mjs",
+  "files":["studio.mjs","example.json","examples.json","engine.js","editor.js","styles.css","test.mjs","agents.md","package.json","package-lock.json","license.md"]
+}
