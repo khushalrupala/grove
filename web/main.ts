@@ -142,17 +142,21 @@ dialog.onclick = async (e) => {
     notice.textContent = errorText(e)
   }
 }
+const client = location.origin === "https://grove-ecru.vercel.app"
+  ? "npx https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz "
+  : "GROVE_ORIGIN=" + location.origin + " npx https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz "
+
 function guide() {
   show(
     "How it works",
-    "<p>Grove distributes editable source. Each release includes its own example, test and settings.</p>" +
-      '<p>1. Get the <a href="' +
-      repo +
-      '">open-source CLI</a> and enter its folder. Use Python 3.10+ on macOS or Linux.</p>' +
-      cmd("git clone " + repo + ".git && cd grove") +
-      "<p>2. List the releases, then inspect a specific version before downloading it.</p>" +
-      cmd("GROVE_ORIGIN=" + location.origin + " python3 -I grove.py list") +
-      "<p>3. Open a tool here to review files, copy its clone command or download a ZIP. Run trusted code locally. Changes stay on your machine.</p>" +
+    "<p>With Node.js 22+, download an editable tool from any folder.</p>" +
+      cmd(client + "get invoice") +
+      "<p>Install once for repeated use on the public marketplace.</p>" +
+      cmd("npm install -g https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz") +
+      cmd("grove list") +
+      cmd("grove inspect invoice@1.0.0") +
+      cmd("grove get invoice@1.0.0 ./tools/invoice") +
+      "<p>Each copy includes source, settings, an example and tests. Review the files before running them. Invoice needs Python 3.10+ to run. Your edits stay local.</p>" +
       '<a href="' +
       repo +
       '/blob/main/docs/protocol.md">Read the API and agent guide ↗</a>',
@@ -180,15 +184,7 @@ async function details(ref: string, view: number) {
         "</option>",
     )
     .join("")
-  const command =
-    "GROVE_ORIGIN=" +
-    location.origin +
-    " python3 -I grove.py clone " +
-    ref +
-    " ./" +
-    name +
-    " --sha256 " +
-    release.sha256
+  const command = client + "get " + ref + " ./" + name + " --sha256 " + release.sha256
   show(
     title(name),
     "<p>" +
@@ -204,9 +200,7 @@ async function details(ref: string, view: number) {
       endpoint("download", ref) +
       '">Download ZIP ↓</a></div>' +
       cmd(command) +
-      '<small>Run from the <a href="' +
-      repo +
-      '">Grove CLI folder</a>. Cloning writes source only. Review it before running.</small>' +
+      "<small>Use Node.js 22+ from any folder. Choose a new destination. Review the source before running it with " + esc(m.runtime) + ".</small>" +
       '<div class="top"><h3>Source</h3><select aria-label="Source file" id="file">' +
       [m.entrypoint, "grove.json", ...m.files.filter((f) => f !== m.entrypoint)]
         .map((f) => "<option>" + f + "</option>")

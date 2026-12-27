@@ -53,6 +53,17 @@ Browser POST requests require JSON and an exact same-origin header. `register` a
 
 ## Agents
 
+Use Node.js 22+ in a trusted workspace. The default origin is https://grove-ecru.vercel.app. Override it with `GROVE_ORIGIN` for another registry.
+
+```sh
+npx --yes https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz list invoice --json
+npx --yes https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz inspect invoice@1.0.0 --json
+npx --yes https://github.com/khushalrupala/grove/releases/download/cli-v1.0.0/aixis-grove-1.0.0.tgz get invoice@1.0.0 ./tools/invoice --json
+```
+
+A bare name resolves to the highest stable version. Pin the returned ref for repeatable work. `clone` aliases `get`. Supply `--sha256` followed by an independently trusted digest after the new directory to check provenance against that pin. Errors exit nonzero and use stderr. Downloading requires only Node and npm. Review the source before using the runtime specified by the manifest.
+
+
 Use the read-only [MCP stdio interface](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) or plain HTTP. No token is needed.
 
 ```json
