@@ -1,7 +1,7 @@
 import { ZodError } from "zod"
-import * as auth from "./auth.ts"
-import { download, inspect, list, publish, source } from "./registry.ts"
-import { Failure } from "./store.ts"
+import * as auth from "./auth.js"
+import { download, inspect, list, publish, source } from "./registry.js"
+import { Failure } from "./store.js"
 
 async function body(req: Request) {
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json")

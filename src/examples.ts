@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises"
-import { list, publish } from "./registry.ts"
-import { Failure, type Store } from "./store.ts"
+import { list, publish } from "./registry.js"
+import { Failure, type Store } from "./store.js"
 
 export const curated = ["invoice", "focus", "palette"]
 

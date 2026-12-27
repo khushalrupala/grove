@@ -4,7 +4,7 @@ import {
   S3Client,
   S3ServiceException,
 } from "@aws-sdk/client-s3"
-import type { Store } from "./store.ts"
+import type { Store } from "./store.js"
 
 export function r2(
   account: string,

@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
-import { digest, Failure, read, update, type Store } from "./store.ts"
-import { tool } from "./registry.ts"
+import { digest, Failure, read, update, type Store } from "./store.js"
+import { tool } from "./registry.js"
 
 export type Config = {
   store: Store

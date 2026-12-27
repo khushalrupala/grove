@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { zipSync, unzipSync } from "fflate"
-import { digest, Failure, read, update, type Store } from "./store.ts"
+import { digest, Failure, read, update, type Store } from "./store.js"
 
 export const tool = z
   .string()

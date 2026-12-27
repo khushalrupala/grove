@@ -1,8 +1,8 @@
-import { metadata, storage } from "../src/neon.ts"
-import { seed } from "../src/examples.ts"
-import { handle } from "../src/http.ts"
-import { r2 } from "../src/r2.ts"
-import type { Config } from "../src/auth.ts"
+import { metadata, storage } from "../src/neon.js"
+import { seed } from "../src/examples.js"
+import { handle } from "../src/http.js"
+import { r2 } from "../src/r2.js"
+import type { Config } from "../src/auth.js"
 
 function configure(): Config {
   function need(key: string) {

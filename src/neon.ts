@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless"
 import { randomUUID } from "node:crypto"
-import type { Store } from "./store.ts"
+import type { Store } from "./store.js"
 
 export function connect(uri: string) {
   const url = new URL(uri)
