@@ -9,6 +9,12 @@ Grove is an open marketplace for **small apps you can take with you**. Find a to
 
 [Release format and API](docs/protocol.md) · [Publish a tool](docs/protocol.md#publish) · [Deploy your own registry](docs/deploy.md) · [Contribute](CONTRIBUTING.md)
 
+## Using Grove with an agent
+
+Give your agent the [marketplace](https://grove-ecru.vercel.app/) or this repository and a task. For example, “Use Grove’s Invoice in this project. Show me the sample invoice and remember where to find other tools.”
+
+The [agent guide](AGENTS.md) covers discovery, source review, offline use and how to preserve context for future sessions. The same guide is available at [grove-ecru.vercel.app/llms.txt](https://grove-ecru.vercel.app/llms.txt).
+
 ## Get a tool
 
 Use Node.js 22+ from any folder. [Browse Grove](https://grove-ecru.vercel.app) or download the latest stable invoice into a new `./invoice` directory.
