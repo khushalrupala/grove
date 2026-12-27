@@ -1,78 +1,50 @@
-// Deterministic silhouette illustration. No remote images, tracking or web fonts.
+// Isometric projection of a stepped field with a single lifted package.
 export function landscape() {
-  let state = 52
-  const next = () => (state = (state * 16807) % 2147483647) / 2147483647
-  const ridges = [
-    { color: "#c7d4b0", level: 245, slope: 90, trees: 260, height: 12 },
-    { color: "#99b699", level: 296, slope: 120, trees: 200, height: 22 },
-    { color: "#68947a", level: 359, slope: 182, trees: 145, height: 39 },
-    { color: "#386b55", level: 413, slope: 186, trees: 95, height: 74 },
-    { color: "#154937", level: 468, slope: 176, trees: 62, height: 145 },
-  ]
-  const layers = ridges
-    .map(({ color, level, slope, trees, height }, i) => {
-      const points = Array.from({ length: trees + 1 }, (_, j) => {
-        const t = j / trees
-        const x = t * 800
-        const y = level - slope * t + Math.sin(t * 9 + i * 2) * 26 + Math.sin(t * 18 + i) * 10
-        return { x, y }
-      })
-      const forest = points
-        .map(({ x, y }) => {
-          const h = height * (0.25 + next()) * (0.24 + (1.1 * x) / 800)
-          const w = h * (0.27 + next() * 0.13)
-          return (
-            '<use href="#pine" x="' +
-            (x - w / 2) +
-            '" y="' +
-            (y - h * 0.89) +
-            '" width="' +
-            w +
-            '" height="' +
-            h +
-            '"/>'
-          )
-        })
-        .join("")
-      return (
-        '<g fill="' +
-        color +
-        '"><path d="M0 460 L' +
-        points.map(({ x, y }) => x + "," + y).join(" ") +
-        ' L800 460Z"/>' +
-        forest +
-        "</g>"
-      )
-    })
-    .join("")
-  return (
-    '<svg viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
-    '<defs><symbol id="pine" viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0 11 30 16 29 6 52 12 50 3 72 9 69 0 93 18 90V100H22V90L40 93 31 69 37 72 28 50 34 52 24 29 29 30Z"/></symbol>' +
-    '<linearGradient id="mist"><stop stop-color="#f5f5eb"/><stop offset=".52" stop-color="#f5f5eb" stop-opacity="0"/></linearGradient>' +
-    '<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter></defs>' +
-    '<circle fill="#f3b56f" cx="497" cy="145" r="79"/><path fill="#d6ddc5" d="M0 272 236 181 285 190 402 135 455 154 506 148 560 171 720 85 800 110V420H0Z"/>' +
-    '<path fill="#b5c9ae" d="M0 288 254 181 340 162 418 185 495 214 592 176 691 136 800 155V420H0Z"/>' +
-    '<path d="M310 81q9 -2 16 7 1 -9 13 -14m22 21q6 -2 12 5 3 -7 10 -9m-96 21q5 0 10 4 2 -6 9 -8" stroke="#315642" stroke-width="2" fill="none"/>' +
-    layers +
-    '<rect width="100%" height="100%" filter="url(#paper)" opacity=".13"/><rect width="100%" height="100%" fill="url(#mist)"/></svg>'
-  )
+  const tiles = []
+  for (let row = -16; row <= 16; row++) {
+    for (let col = -16; col <= 16; col++) {
+      if ((row + col) % 2) continue
+      const radius = Math.hypot(row, col)
+      const height = radius < 3 ? 0 : Math.max(0, Math.round(
+        6 - radius * 0.55 + 1.6 * Math.sin(col * 0.64 + row * 0.32),
+      )) * 10
+      const top = height ? "#fafbfe" : "white"
+      const x = 320 + col * 27
+      const y = 254 + row * 14
+      tiles.push(`<g transform="translate(${x} ${y-height})">
+        <path fill="#e5e8ee" d="M-27 0 0 14v${height}l-27-14Z"/>
+        <path fill="#f1f3f7" d="M27 0 0 14v${height}l27-14Z"/>
+        <path fill="${top}" d="M-27 0 0-14 27 0 0 14Z"/></g>`)
+    }
+  }
+  return `<svg viewBox="0 0 640 420" aria-hidden="true">
+    <defs>
+      <radialGradient id="fade"><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient>
+      <mask id="edge"><rect width="640" height="420" fill="url(#fade)"/></mask>
+      <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#649fff"/><stop offset="1" stop-color="#205aff"/></linearGradient>
+      <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path stroke="white" stroke-opacity=".25" d="M0 0v4"/></pattern>
+    </defs>
+    <g mask="url(#edge)" stroke="#c5ccd7" stroke-width=".8" stroke-linejoin="round">${tiles.join("")}</g>
+    <g transform="translate(320 130)" stroke-linejoin="round">
+      <path d="M-81 0v124L0 166l81-42V0M0 42v124" fill="none" stroke="#477bff" stroke-dasharray="3 4"/>
+      <path fill="#2761ff" fill-opacity=".14" stroke="#2761ff" d="M-81 124 0 82 81 124 0 166Z"/>
+      <path fill="#1648da" d="M-81 0 0 42v84l-81-42Z"/>
+      <path fill="url(#lines)" d="M-81 0 0 42v84l-81-42Z"/>
+      <path fill="#0632b7" d="M81 0 0 42v84l81-42Z"/>
+      <path fill="url(#blue)" d="M-81 0 0-42 81 0 0 42Z"/>
+      <path stroke="white" stroke-opacity=".65" fill="none" d="M-81 0 0 42 81 0M0 42v84"/>
+      <g fill="white" transform="matrix(1 .52 -1 .52 0 0)">
+        <path d="M-2-22-22 4h14l-12 15h18zM3-19v38h18L10 4h12z"/>
+      </g>
+    </g>
+  </svg>`
 }
 
 export function icon(name: string) {
-  const drawings: Record<string, string> = {
-    invoice:
-      '<path fill="#ffe9b7" d="M10 5h28v38l-7-4-7 4-7-4-7 4Z"/><path d="M16 14h15M16 21h10M16 30h15"/>',
-    focus:
-      '<circle cx="24" cy="25" r="17" fill="#deebbe"/><path d="M24 13v13l8 5M19 4h10M24 4v4"/>',
-    palette:
-      '<rect x="8" y="7" width="24" height="29" rx="4" transform="rotate(-17 20 22)" fill="#ed9773"/><rect x="16" y="10" width="24" height="30" rx="4" transform="rotate(11 28 25)" fill="#f4c3a7"/><path d="m23 30 9 2"/>',
+  const shapes: Record<string,string> = {
+    invoice: '<path d="M7 3h14v21l-3.5-2.5L14 24l-3.5-2.5L7 24zM10 8h8m-8 4h4m-4 5h8"/><path opacity=".24" fill="currentColor" stroke="none" d="M7 3h14v5H7z"/>',
+    focus: '<circle cx="14" cy="15" r="9.5"/><path d="M11 2h6m-3 0v3m7 3 2-2M14 10v5l-3 3"/><path fill="currentColor" opacity=".25" stroke="none" d="M14 15V6a9 9 0 0 1 9 9z"/>',
+    palette: '<path d="M4 18V5h7v13a3.5 3.5 0 1 1-7 0Zm7-6 7-7 5 5-11 11H8m9-5h7v7H8M4 10h7"/><circle cx="7.5" cy="18" r=".8" fill="currentColor"/>',
   }
-  const shape = Object.hasOwn(drawings, name)
-    ? drawings[name]
-    : '<path d="m17 13-11 11 11 11m14-22 11 11-11 11M27 7l-6 34"/>'
-  return (
-    '<svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
-    shape +
-    "</svg>"
-  )
+  return `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${shapes[name] ?? '<path d="m14 3 11 6v11l-11 6-11-6V9zm0 12L3 9m11 6 11-6M14 15v11"/>'}</svg>`
 }

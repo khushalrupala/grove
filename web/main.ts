@@ -87,6 +87,21 @@ get(".filters").onclick = (e) => {
   render()
   get<HTMLButtonElement>(".filters [aria-pressed=true]").focus()
 }
+get("#copy-install").onclick = async () => {
+  const feedback = get("#feedback")
+  const code = get(".install code")
+  try {
+    await navigator.clipboard.writeText(code.textContent!)
+    feedback.textContent = "Copied"
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(code)
+    window.getSelection()?.removeAllRanges()
+    window.getSelection()?.addRange(range)
+    feedback.textContent = "Copy selected text"
+  }
+  setTimeout(() => (feedback.textContent = ""), 2000)
+}
 search.oninput = render
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !dialog.open && document.activeElement !== search) {
